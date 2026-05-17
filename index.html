@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Owais | AI Specialist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:opsz,wght@9..40,200;9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <!-- Fonts: Inter for general sans-serif, Playfair Display for italic serif -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:ital,wght@1,400;1,600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body>
+
+    <!-- "AI" text behind photo — shows through transparent areas of the PNG -->
+    <div class="hero-text-back">
+        <span class="word word-str">AI</span>
+    </div>
+
+    <!-- Full-page photo background (fixed, behind everything) -->
+    <!-- PHOTO: My Picture (Copy) without bacground.png -->
+    <div class="hero-photo" id="page-bg"></div>
+    <!-- Dark overlay for readability on scroll -->
+    <div id="page-overlay"></div>
+
+    <div id="page-wrap">
+
+    <!-- CINEMATIC INTRO LOADER (editorial magazine style) -->
+    <div id="intro-overlay">
+        <div class="intro-glow"></div>
+        <div class="loader-logo">Muhammad<br><span class="intro-last">Owais</span></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Pointer Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+
+    <!-- Top Navbar -->
+    <nav class="top-nav" id="top-nav">
+        <div class="nav-inner">
+            <a href="#home" class="nav-brand">
+                <span class="nav-logo">M</span>
+                <span class="nav-name">Muhammad Owais</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact Me</a></li>
+            </ul>
+            <div class="nav-right">
+                <button id="theme-toggle-nav" class="nav-icon-btn" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Fullscreen Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay">
+        <button class="mobile-close" id="mobile-close" aria-label="Close Menu">✕</button>
+        <ul class="mobile-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+        <div class="mobile-footer">
+            <button id="theme-toggle-overlay" class="mobile-theme-btn" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i> <span>Toggle Theme</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div id="cmd-palette" class="cmd-overlay hidden">
+        <div class="cmd-modal">
+            <div class="cmd-header">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cmd-input" placeholder="Search commands or sections..." autocomplete="off">
+                <span class="cmd-esc">ESC</span>
+            </div>
+            <ul id="cmd-list" class="cmd-list">
+                <li data-target="#home"><i class="fas fa-home"></i> Home</li>
+                <li data-target="#about"><i class="fas fa-user"></i> About</li>
+                <li data-target="#work"><i class="fas fa-folder-open"></i> Projects</li>
+                <li data-target="#skills"><i class="fas fa-code"></i> Skills</li>
+                <li data-target="#experience"><i class="fas fa-briefcase"></i> Experience</li>
+                <li id="cmd-theme"><i class="fas fa-adjust"></i> Toggle Theme</li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <!-- ============================================================
+             EDITORIAL MAGAZINE HERO — Full Screen
+             ============================================================ -->
+        <section id="home" class="hero editorial-hero">
+            <!-- Vignette overlays -->
+            <div class="vignette"></div>
+            <div class="vignette-edge"></div>
+
+            <!-- TEXT IN FRONT OF PHOTO -->
+            <div class="hero-text-front">
+                <span class="word word-ength">Muhammad</span>
+                <span class="word word-focus">Owais</span>
+                <span class="word word-goal">AI Engineer</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-wrap">
+                <div class="stat-block">
+                    <span class="stat-number" data-target="2" data-suffix="+">0</span>
+                    <span class="stat-label">Years Coding</span>
+                    <div class="stat-underline"></div>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-number" data-target="500" data-suffix="+">0</span>
+                    <span class="stat-label">Hours of Building</span>
+                    <div class="stat-underline du-2"></div>
+                </div>
+            </div>
+
+            <!-- Glass Card -->
+            <div class="glass-card">
+                <div class="glass-label">Expertise</div>
+                <div class="glass-heading">LLM Systems · RAG Pipelines<br>Intelligent Agents · Full-Stack AI</div>
+                <a href="#work" class="glass-btn">
+                    View My Work
+                    <span class="glass-btn-arrow">→</span>
+                </a>
+            </div>
+
+            <!-- Marquee Strip -->
+            <div class="marquee-strip">
+                <div class="marquee-track">
+                    <span class="marquee-item">LLMs</span>
+                    <span class="marquee-item">RAG</span>
+                    <span class="marquee-item">Python</span>
+                    <span class="marquee-item">AI Agents</span>
+                    <span class="marquee-item">LangChain</span>
+                    <span class="marquee-item">MongoDB</span>
+                    <span class="marquee-item">Vector DBs</span>
+                    <span class="marquee-item">OpenAI</span>
+                    <span class="marquee-item">Next.js</span>
+                    <span class="marquee-item">AWS</span>
+                    <span class="marquee-item">LLMs</span>
+                    <span class="marquee-item">RAG</span>
+                    <span class="marquee-item">Python</span>
+                    <span class="marquee-item">AI Agents</span>
+                    <span class="marquee-item">LangChain</span>
+                    <span class="marquee-item">MongoDB</span>
+                    <span class="marquee-item">Vector DBs</span>
+                    <span class="marquee-item">OpenAI</span>
+                    <span class="marquee-item">Next.js</span>
+                    <span class="marquee-item">AWS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENTO GRID SECTION -->
+        <section id="about" class="bento-section">
+            <div class="bento-grid">
+
+                <!-- PROFILE CARD -->
+                <div class="bento-card profile-card fade-in-scroll">
+                    <h2 class="profile-name">Muhammad <span class="italic dimmed">Owais</span></h2>
+                    <p class="profile-location"><i class="fas fa-map-marker-alt"></i> Karachi, PK • <span
+                            id="real-time-text">12:00 AM</span></p>
+
+                    <div class="fan-images">
+                        <img src="My%20Picture%20and%20Logos/In%20sitting%20position.png" class="fan-img left"
+                            alt="Muhammad Owais sitting">
+                        <img src="My%20Picture%20and%20Logos/My%20Picture.png" class="fan-img center"
+                            alt="Muhammad Owais profile">
+                        <img src="My%20Picture%20and%20Logos/In%20sitting%20position.png" class="fan-img right"
+                            alt="Muhammad Owais">
+                    </div>
+
+                    <div class="social-links">
+                        <div class="social-item">
+                            <a href="https://www.linkedin.com/in/muhammad-owais-299b8a339?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            <span class="social-user">muhammad-owais</span>
+                        </div>
+                        <div class="social-item">
+                            <a href="https://github.com/ProPalestine" target="_blank"><i class="fab fa-github"></i></a>
+                            <span class="social-user">ProPalestine</span>
+                        </div>
+                        <div class="social-item">
+                            <a href="mailto:muhammadoffical654@gmail.com"><i class="fas fa-envelope"></i></a>
+                            <span class="social-user">Email</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHILOSOPHY CARD -->
+                <div class="bento-card philosophy-card fade-in-scroll">
+                    <div class="card-header-flex">
+                        <span class="pill-tag"><i class="fas fa-robot"></i> AI-DRIVEN DEVELOPMENT</span>
+                        <span class="pill-tag text-only">PHILOSOPHY •</span>
+                    </div>
+                    <div class="philo-body">
+                        <div class="philo-left">
+                            <h2 class="philo-title">Building the<br><span class="italic dimmed">intelligent
+                                    future.</span></h2>
+                            <p class="philo-desc">Every product I ship is designed at the intersection of AI capability
+                                and human need. From agentic workflows to real-time data pipelines, I craft systems
+                                that don't just function — they think, adapt, and scale.</p>
+                        </div>
+                        <div class="philo-right">
+                            <div class="philo-tags">
+                                <span class="pill-tag small">Agentic AI</span>
+                                <span class="pill-tag small">Systems</span>
+                                <span class="pill-tag small">UX</span>
+                                <span class="pill-tag small">Impact</span>
+                            </div>
+                            <h3 class="sub-heading">Human-centered AI engineering</h3>
+                            <p class="philo-desc small">I don't bolt AI onto products — I weave it into the
+                                architecture. The result is software that anticipates, personalizes, and delivers
+                                value at every touchpoint.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT CARD -->
+                <div class="bento-card contact-card fade-in-scroll">
+                    <div class="contact-card-left">
+                        <div class="availability">
+                            <span class="status-dot-green"></span> Available for work
+                        </div>
+                        <h2 class="contact-title">LET'S BUILD<br>SOMETHING<br><span class="italic dimmed">that truly
+                                    matters.</span></h2>
+                        <p class="philo-desc small" style="margin-top: 16px; max-width: 320px;">
+                            Whether you need an AI-powered platform, a full-stack application, or a complete
+                            digital ecosystem — I turn ambitious ideas into production-ready reality.
+                        </p>
+                    </div>
+                    <div class="contact-card-right">
+                        <div class="email-wrapper" id="copy-email-btn" title="Click to copy email"
+                            style="cursor:pointer;">
+                            <span class="email-dot"></span>
+                            <span class="email-text" id="email-display">muhammadoffical654@gmail.com</span>
+                        </div>
+                        <p class="tap-copy" id="copy-feedback">TAP TO COPY EMAIL</p>
+
+                        <a href="#contact" class="connect-btn" style="width: auto; padding: 16px 32px;">CONNECT NOW <i
+                                class="fas fa-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- ADAPTABLE CARD -->
+                <div class="bento-card adaptable-card fade-in-scroll">
+                    <p class="small-tag dimmed">AVAILABLE GLOBALLY</p>
+                    <h2 class="adapt-title">Seamless across<br>time zones</h2>
+                    <p class="philo-desc small" style="margin-top: 16px; position: relative; z-index: 2;">
+                        Remote-first collaboration with enterprise-grade reliability. I work across
+                        UTC-5 to UTC+5 — your schedule, my commitment.
+                    </p>
+                    <div class="dotted-globe"></div>
+                </div>
+
+                <!-- CLOCK CARD -->
+                <div class="bento-card clock-wrapper-card fade-in-scroll">
+                    <div class="clock-overlay-container">
+                        <div class="analog-clock giant-clock">
+                            <div class="clock-marks">
+                                <span class="mark m12"></span><span class="mark m3"></span><span
+                                    class="mark m6"></span><span class="mark m9"></span>
+                                <span class="mark"
+                                    style="transform: rotate(30deg); width: 2px; height: 6px; top: 12px; left: 50%;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(60deg); width: 2px; height: 6px; top: 25px; right: 25px;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(120deg); width: 2px; height: 6px; bottom: 25px; right: 25px;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(150deg); width: 2px; height: 6px; bottom: 12px; left: 50%;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(210deg); width: 2px; height: 6px; bottom: 12px; left: 50%;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(240deg); width: 2px; height: 6px; bottom: 25px; left: 25px;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(300deg); width: 2px; height: 6px; top: 25px; left: 25px;"></span>
+                                <span class="mark"
+                                    style="transform: rotate(330deg); width: 2px; height: 6px; top: 12px; left: 50%;"></span>
+                            </div>
+                            <div class="hour-hand" id="hour-hand"></div>
+                            <div class="min-hand" id="min-hand"></div>
+                            <div class="sec-hand" id="sec-hand"></div>
+                            <div class="center-dot"></div>
+                        </div>
+                    </div>
+                    <div class="timezone-buttons">
+                        <button class="tz-btn"><span class="tz-dot"></span> GB UK</button>
+                        <button class="tz-btn active"><span class="tz-dot gold"></span> PK Pakistan</button>
+                        <button class="tz-btn"><span class="tz-dot"></span> US USA</button>
+                        <div class="remote-text">
+                            <i class="fas fa-map-marker-alt"></i> REMOTE<br><strong>Pakistan</strong></div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS MOCKUP CARD -->
+                <div class="bento-card projects-card fade-in-scroll">
+                    <div class="projects-card-header">
+                        <h2>Founder of <span class="italic text-gradient" style="color: #0EA5E9;">MadeIt</span></h2>
+                        <p class="dimmed">Turning ambitious ideas into production-grade digital products</p>
+                    </div>
+                    <div class="projects-mockup-container">
+                        <div class="mockup-img-wrap left-mockup">
+                            <div class="mockup-image"
+                                style="background-image: url('My%20Picture%20and%20Logos/Currently%20working%20on%20this%20dashboard%202.png'); width: 100%; height: 100%;">
+                            </div>
+                        </div>
+                        <div class="mockup-img-wrap right-mockup">
+                            <div class="mockup-image"
+                                style="background-image: url('My%20Picture%20and%20Logos/Tracking%20dash%20Board%20with%20AI%201.png'); width: 100%; height: 100%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECT SHOWCASE SECTION -->
+        <section id="work" class="showcase-section">
+            <div class="showcase-header fade-in-scroll">
+                <p class="small-tag dimmed">CRAFTING MODERN EXPERIENCES</p>
+                <h2 class="massive-title" style="font-size: clamp(40px, 8vw, 100px);"><span
+                        class="solid-text">PROJECT</span> <span class="gradient-italic">SHOWCASE</span></h2>
+                <p class="small-tag dimmed" style="margin-top: 20px;">SCROLL TO EXPLORE &darr;</p>
+            </div>
+
+            <div class="projects-stack-wrapper">
+                <!-- PROJECT 1 -->
+                <div class="project-container sticky-project" style="top: 15vh; z-index: 1;">
+                <div class="project-details fade-in-scroll">
+                    <div class="project-number-badge"><span class="badge-dot"></span> PROJECT 01 / 03</div>
+                    <h3 class="project-name">Brand<br><span class="project-highlight">Website</span></h3>
+                    <p class="project-desc">A clean, responsive website built with vanilla HTML, CSS, and JavaScript.
+                        Features a modern design with smooth animations, mobile-first responsive layout, and
+                        cross-browser compatibility. Optimized for performance and accessibility with semantic HTML
+                        structure and a polished user experience.</p>
+
+                    <ul class="project-features">
+                        <li><i class="fas fa-plus"></i> Fully responsive design (mobile → desktop)</li>
+                        <li><i class="fas fa-plus"></i> Smooth scroll & navigation</li>
+                        <li><i class="fas fa-plus"></i> Modern UI with clean typography</li>
+                        <li><i class="fas fa-plus"></i> Cross-browser compatible</li>
+                    </ul>
+
+                    <div class="project-tech-pills">
+                        <span class="tech-pill"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="tech-pill"><i class="fab fa-css3-alt"></i> CSS3 Flex/Grid</span>
+                        <span class="tech-pill"><i class="fab fa-js"></i> Vanilla JS</span>
+                    </div>
+                </div>
+
+                <div class="project-timeline fade-in-scroll" style="transition-delay: 0.2s;">
+                    <div class="timeline-line">
+                        <div class="timeline-progress"></div>
+                    </div>
+                    <div class="timeline-dot glowing">
+                        <img src="My%20Picture%20and%20Logos/My%20Picture.png" alt="Avatar">
+                    </div>
+                </div>
+
+                <div class="project-mockups fade-in-scroll" style="transition-delay: 0.4s;">
+                    <div class="mockup browser-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="browser-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <div class="url-bar">owais.ai/portfolio</div>
+                        </div>
+                        <div class="browser-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/project%20website%202.png');">
+                        </div>
+                    </div>
+                    <div class="mockup mobile-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="mobile-notch"></div>
+                        <div class="mobile-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/project%20Website%201.jpg');">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-container sticky-project" style="top: 18vh; z-index: 2;">
+                <div class="project-details fade-in-scroll">
+                    <div class="project-number-badge"><span class="badge-dot"></span> PROJECT 02 / 03</div>
+                    <h3 class="project-name">Database<br><span class="project-highlight">Management System</span></h3>
+                    <p class="project-desc">A production-quality relational database system designed for high-throughput
+                        data management. Implements normalized schema design with foreign-key constraints, optimized
+                        indexing strategies, prepared statements for SQL injection prevention, ACID-compliant
+                        transactions, and a query optimization layer that reduced average read latency by 60% compared
+                        to naive implementations.</p>
+
+                    <ul class="project-features">
+                        <li><i class="fas fa-plus"></i> Normalized schema with 3NF compliance</li>
+                        <li><i class="fas fa-plus"></i> Optimized indexing & query planning</li>
+                        <li><i class="fas fa-plus"></i> ACID transactions with rollback</li>
+                        <li><i class="fas fa-plus"></i> Prepared statement security layer</li>
+                    </ul>
+
+                    <div class="project-tech-pills">
+                        <span class="tech-pill"><i class="fas fa-database"></i> SQL / MySQL</span>
+                        <span class="tech-pill"><i class="fas fa-server"></i> Database Architecture</span>
+                        <span class="tech-pill"><i class="fas fa-chart-bar"></i> Query Optimization</span>
+                    </div>
+                </div>
+
+                <div class="project-timeline fade-in-scroll" style="transition-delay: 0.2s;">
+                    <div class="timeline-line">
+                        <div class="timeline-progress"></div>
+                    </div>
+                    <div class="timeline-dot glowing">
+                        <img src="My%20Picture%20and%20Logos/Dark%20Mode%20Logo.png" alt="Avatar">
+                    </div>
+                </div>
+
+                <div class="project-mockups fade-in-scroll" style="transition-delay: 0.4s;">
+                    <div class="mockup browser-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="browser-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <div class="url-bar">owais.ai/db-system</div>
+                        </div>
+                        <div class="browser-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/Currently%20working%20on%20this%20dashboard.png');">
+                        </div>
+                    </div>
+                    <div class="mockup mobile-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="mobile-notch"></div>
+                        <div class="mobile-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/Currently%20working%20on%20this%20dashboard%202.png');">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-container sticky-project" style="top: 21vh; z-index: 3;">
+                <div class="project-details fade-in-scroll">
+                    <div class="project-number-badge"><span class="badge-dot"></span> PROJECT 03 / 03</div>
+                    <h3 class="project-name">AI Tracking<br><span class="project-highlight">Dashboard</span></h3>
+                    <p class="project-desc">A real-time AI-powered analytics dashboard that ingests, processes, and
+                        visualizes complex data streams with intelligent anomaly detection. Features agentic AI
+                        modules that automatically surface insights, predictive trend analysis, customizable alert
+                        thresholds, and a dynamic visualization engine supporting line charts, heatmaps, and
+                        geo-distributions — all rendered with sub-second refresh latency.</p>
+
+                    <ul class="project-features">
+                        <li><i class="fas fa-plus"></i> Real-time data ingestion & processing</li>
+                        <li><i class="fas fa-plus"></i> AI-powered anomaly & trend detection</li>
+                        <li><i class="fas fa-plus"></i> Multi-chart visualization engine</li>
+                        <li><i class="fas fa-plus"></i> Smart alerting with configurable rules</li>
+                    </ul>
+
+                    <div class="project-tech-pills">
+                        <span class="tech-pill"><i class="fab fa-python"></i> Python</span>
+                        <span class="tech-pill"><i class="fas fa-chart-line"></i> Data Analytics</span>
+                        <span class="tech-pill"><i class="fas fa-brain"></i> ML Models</span>
+                        <span class="tech-pill"><i class="fas fa-bolt"></i> Real-time Streams</span>
+                    </div>
+                </div>
+
+                <div class="project-timeline fade-in-scroll" style="transition-delay: 0.2s;">
+                    <div class="timeline-line">
+                        <div class="timeline-progress"></div>
+                    </div>
+                    <div class="timeline-dot glowing">
+                        <img src="My%20Picture%20and%20Logos/Light%20Mode%20Logo.png" alt="Avatar"
+                            style="background: #fff;">
+                    </div>
+                </div>
+
+                <div class="project-mockups fade-in-scroll" style="transition-delay: 0.4s;">
+                    <div class="mockup browser-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="browser-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <div class="url-bar">owais.ai/ai-dashboard</div>
+                        </div>
+                        <div class="browser-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/Tracking%20dash%20Board%20with%20AI%201.png');">
+                        </div>
+                    </div>
+                    <div class="mockup mobile-mockup bento-card" style="padding: 0; overflow: hidden;">
+                        <div class="mobile-notch"></div>
+                        <div class="mobile-content"
+                            style="padding: 0; background-image: url('My%20Picture%20and%20Logos/Tracking%20dash%20Board%20with%20AI%201.png');">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div> <!-- End projects-stack-wrapper -->
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="skills-section">
+            <div class="showcase-header fade-in-scroll">
+                <p class="small-tag dimmed">MY SKILLSET</p>
+                <h2 class="massive-title" style="font-size: clamp(40px, 8vw, 80px);">
+                    <span class="solid-text">The Magic </span>
+                    <span class="gradient-italic">Behind</span>
+                </h2>
+            </div>
+
+            <div class="skills-cloud-container fade-in-scroll">
+                <span class="tech-pill cloud-pill float-1"><i class="fab fa-react" style="color: #61DAFB;"></i> React</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fab fa-js" style="color: #f7df1e;"></i> JavaScript</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fab fa-python" style="color: #3776AB;"></i> Python</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fab fa-node-js" style="color: #339933;"></i> Node.js</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fas fa-database" style="color: #47A248;"></i> SQL</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fab fa-aws" style="color: #FF9900;"></i> AWS</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fab fa-docker" style="color: #2496ED;"></i> Docker</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fab fa-html5" style="color: #E34F26;"></i> HTML</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> CSS</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fab fa-figma" style="color: #F24E1E;"></i> Figma</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fab fa-vuejs" style="color: #4FC08D;"></i> Vue.js</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fab fa-angular" style="color: #DD0031;"></i> Angular</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fab fa-bootstrap" style="color: #7952B3;"></i> Bootstrap</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fab fa-sass" style="color: #CC6699;"></i> SASS</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fab fa-git-alt" style="color: #F05032;"></i> Git</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fab fa-github" style="color: #ffffff;"></i> GitHub</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fas fa-robot" style="color: #D97757;"></i> Claude</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fas fa-brain" style="color: #10a37f;"></i> OpenAI API</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fas fa-magic" style="color: #FF9900;"></i> Gemini</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fas fa-bolt" style="color: #ffffff;"></i> Next.js</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fas fa-wind" style="color: #38B2AC;"></i> Tailwind</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fas fa-server" style="color: #3FCF8E;"></i> Supabase</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fas fa-caret-up" style="color: #ffffff;"></i> Vercel</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fab fa-js-square" style="color: #3178C6;"></i> TypeScript</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fab fa-linux" style="color: #FCC624;"></i> Linux</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fab fa-npm" style="color: #CB3837;"></i> NPM</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fas fa-project-diagram" style="color: #764ABC;"></i> Redux</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fas fa-paper-plane" style="color: #FF6C37;"></i> Postman</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fas fa-code" style="color: #007ACC;"></i> VS Code</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fas fa-fire" style="color: #FFCA28;"></i> Firebase</span>
+                <span class="tech-pill cloud-pill float-3"><i class="fas fa-leaf" style="color: #47A248;"></i> MongoDB</span>
+                <span class="tech-pill cloud-pill float-4"><i class="fab fa-android" style="color: #3DDC84;"></i> Android</span>
+                <span class="tech-pill cloud-pill float-1"><i class="fas fa-tachometer-alt" style="color: #4CAF50;"></i> FastAPI</span>
+                <span class="tech-pill cloud-pill float-2"><i class="fas fa-cubes" style="color: #2196F3;"></i> GraphQL</span>
+                <span class="tech-pill cloud-pill float-5"><i class="fas fa-cloud" style="color: #03A9F4;"></i> Cloudflare</span>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="timeline-section" style="padding: 100px 5% 0; max-width: 1400px; margin: 0 auto;">
+            <div class="showcase-header fade-in-scroll">
+                <p class="small-tag dimmed">MY CAREER</p>
+                <h2 class="massive-title" style="font-size: clamp(40px, 8vw, 80px);">
+                    <span class="solid-text">Professional </span>
+                    <span class="gradient-italic cyan-accent">Experience</span>
+                </h2>
+            </div>
+            <div class="modern-timeline">
+                <div class="timeline-line-center cyan-line"></div>
+                
+                <div class="timeline-item left slide-in-left">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2025 - Present</span>
+                        <h3>Senior Data Analyst</h3>
+                        <h4>UBL Bank — Pakistan</h4>
+                        <p>Leading data-driven strategy across cross-functional teams. Architecting ETL pipelines that
+                            process millions of transaction records daily, building executive dashboards that reduced
+                            reporting time by 70%, and deploying predictive models for fraud detection and customer
+                            churn analysis. Driving a data-first culture with automated visualization workflows.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right slide-in-right">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2025 (6 Months)</span>
+                        <h3>Data Analyst</h3>
+                        <h4>UBL Bank — Pakistan</h4>
+                        <p>Owned end-to-end analysis of complex banking data streams — from raw SQL extraction to
+                            stakeholder-ready dashboards. Improved operational reporting accuracy by 40%, automated
+                            recurring analysis pipelines, and surfaced actionable insights that directly influenced
+                            product strategy for retail banking systems.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left slide-in-left">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2023 - 2024</span>
+                        <h3>Software Development Intern</h3>
+                        <h4>Wallsoft Technologies — Karachi</h4>
+                        <p>Contributed to full-stack development of client-facing web applications in an Agile
+                            environment. Built RESTful APIs, wrote unit and integration tests achieving 85% code
+                            coverage, resolved critical production bugs, and collaborated on database schema design
+                            using version-controlled migration workflows. Gained deep exposure to CI/CD pipelines
+                            and code review best practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education" class="timeline-section" style="padding: 100px 5%; max-width: 1400px; margin: 0 auto;">
+            <div class="showcase-header fade-in-scroll">
+                <p class="small-tag dimmed">MY BACKGROUND</p>
+                <h2 class="massive-title" style="font-size: clamp(40px, 8vw, 80px);">
+                    <span class="solid-text">Academic </span>
+                    <span class="gradient-italic cyan-accent">Education</span>
+                </h2>
+            </div>
+            <div class="modern-timeline">
+                <div class="timeline-line-center cyan-line"></div>
+                
+                <div class="timeline-item right slide-in-right">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2026 - Ongoing</span>
+                        <h3>BSc in Computer Science</h3>
+                        <h4>Virtual University of Pakistan</h4>
+                        <p>Pursuing a rigorous computer science curriculum covering data structures & algorithms,
+                            operating systems, database systems, software engineering, machine learning, and
+                            advanced mathematics. Maintaining a focus on applied AI and distributed systems
+                            architecture through independent research and project work alongside coursework.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left slide-in-left">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2023 - 2024</span>
+                        <h3>Intermediate in Computer Science</h3>
+                        <h4>The PACE College — Karachi</h4>
+                        <p>Completed with distinction, building a deep foundation in computational thinking,
+                            discrete mathematics, object-oriented programming, and database fundamentals.
+                            Developed the discipline for self-directed learning that defines my engineering
+                            approach today.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right slide-in-right">
+                    <div class="timeline-dot cyan-dot"></div>
+                    <div class="timeline-content bento-card">
+                        <span class="timeline-date cyan-badge">2021 - 2022</span>
+                        <h3>Matriculation in Sciences</h3>
+                        <h4>DCTO Kiran Foundation — Karachi</h4>
+                        <p>Graduated with high academic standing, with a focus on physics, chemistry, and
+                            mathematics. This early foundation in analytical reasoning and problem-solving
+                            methodology laid the groundwork for a career in technology and engineering.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / FOOTER SECTION -->
+            <section id="contact" class="final-cta-section">
+                <!-- CTA Card with Gradient Border -->
+                <div class="cta-card fade-in-scroll">
+                    <div class="cta-card-glow"></div>
+                    <div class="cta-card-content">
+                        <div class="cta-text">
+                            <span class="cta-badge"><span class="status-dot-green"></span> Available for work</span>
+                            <h2 class="cta-heading">Let's build something<br><span class="cta-highlight">remarkable together</span></h2>
+                            <p class="cta-sub">Have a project in mind? Let's turn your ideas into intelligent, scalable solutions.</p>
+                            <div class="cta-actions">
+                                <a href="mailto:muhammadoffical654@gmail.com" class="book-call-btn" style="padding: 16px 36px; font-size: 15px; display: inline-flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-paper-plane"></i> Send a Message
+                                </a>
+                                <span class="cta-or">or</span>
+                                <button class="cta-email-btn" id="copy-email-btn-cta" title="Copy email">
+                                    <i class="fas fa-copy"></i> Copy Email
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cta-visual">
+                            <div class="cta-ring">
+                                <img src="My%20Picture%20and%20Logos/My%20Picture.png" alt="Owais" class="cta-ring-img">
+                            </div>
+                            <div class="cta-stats">
+                                <div class="stat-item">
+                                    <span class="stat-num">3+</span>
+                                    <span class="stat-label">Projects</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-num">2+</span>
+                                    <span class="stat-label">Years Exp</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-num">∞</span>
+                                    <span class="stat-label">Ideas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Footer Card -->
+                <footer class="premium-footer fade-in-scroll">
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <h2 class="footer-logo">OWAIS</h2>
+                            <p class="footer-bio">Building intelligent systems and modern web experiences that solve real problems. From AI-powered applications to scalable full-stack platforms, I focus on crafting software that is fast, useful, and impactful.</p>
+                            <div class="footer-legal">
+                                <a href="#">Privacy Policy</a>
+                                <a href="#">Terms & Conditions</a>
+                            </div>
+                        </div>
+                        <div class="footer-links">
+                            <div class="link-column">
+                                <h4>GENERAL</h4>
+                                <a href="#home">Home</a>
+                                <a href="#work">Projects</a>
+                                <a href="#skills">Skills</a>
+                            </div>
+                            <div class="link-column">
+                                <h4>ABOUT</h4>
+                                <a href="#about">About Me</a>
+                                <a href="#experience">Experience</a>
+                                <a href="#contact">Contact</a>
+                            </div>
+                            <div class="link-column">
+                                <h4>PROJECTS</h4>
+                                <a href="#work">Portfolio</a>
+                                <a href="#work">AI Dashboard</a>
+                                <a href="#work">DB System</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p class="copyright">&copy; 2026 Muhammad Owais. Crafted with vanilla HTML, CSS & JavaScript.</p>
+                        <div class="footer-socials">
+                            <a href="https://github.com/ProPalestine" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/muhammad-owais-299b8a339?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="mailto:muhammadoffical654@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+    </main>
+</div>
+
+    <!-- PROMINENT AI CHATBOT WIDGET -->
+    <div class="chatbot-container" id="chatbot">
+        <button class="chatbot-fab" id="chatbot-toggle" aria-label="Open AI Assistant">
+            <span class="fab-ring ring-1"></span>
+            <span class="fab-ring ring-2"></span>
+            <img src="My%20Picture%20and%20Logos/new%20AI%20chatbot%20icon.png" alt="Owais AI Agent" class="fab-robot-img">
+            <span class="fab-close-overlay">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+            </span>
+            <span class="fab-dot"></span>
+        </button>
+
+        <div class="chatbot-window hidden" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-header-left">
+                    <div class="chatbot-avatar">AI</div>
+                    <div class="chatbot-header-info">
+                        <h4>Owais AI</h4>
+                        <span class="chatbot-status" id="chatbot-status">
+                            <span class="status-dot-small"></span>
+                            <span id="status-text">Online</span>
+                        </span>
+                    </div>
+                </div>
+                <button id="chatbot-close" aria-label="Close chat"><i class="fas fa-chevron-down"></i></button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    👋 Hi! I'm Owais's AI assistant. Ask me anything about his skills, projects, or experience!
+                </div>
+            </div>
+
+            <div class="chat-suggestions" id="chat-suggestions"></div>
+
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Message Owais AI..." autocomplete="off">
+                <button id="chat-send" aria-label="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <script src="script.js"></script>
+    <script>
+    /* ============================================================
+       EDITORIAL HERO — Loader · Counter · Word Animations
+       ============================================================ */
+    (function() {
+        /* Loader: fade out after 1.5s */
+        var overlay = document.getElementById('intro-overlay');
+        if (overlay) {
+            setTimeout(function() {
+                overlay.style.transition = 'opacity 0.8s ease, visibility 0.8s ease';
+                overlay.style.opacity = '0';
+                overlay.style.visibility = 'hidden';
+                overlay.style.pointerEvents = 'none';
+                /* Remove intro-active so nav/cursor show */
+                document.body.classList.remove('intro-active');
+                document.body.style.overflow = '';
+            }, 1500);
+        }
+
+        /* Counter animation */
+        function animateCounter(el) {
+            var target = parseInt(el.getAttribute('data-target'), 10);
+            var suffix = el.getAttribute('data-suffix') || '';
+            var duration = 1800;
+            var start = performance.now();
+            function update(now) {
+                var elapsed = now - start;
+                var progress = Math.min(elapsed / duration, 1);
+                var eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                var current = Math.round(eased * target);
+                el.textContent = current + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+                else el.textContent = target + suffix;
+            }
+            requestAnimationFrame(update);
+        }
+        var counters = document.querySelectorAll('.stat-number');
+        var counterObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        counters.forEach(function(c) { counterObs.observe(c); });
+
+        /* Glass card tilt (desktop) */
+            var gc = document.querySelector('.glass-card');
+            if (gc && window.innerWidth > 768) {
+                gc.addEventListener('mousemove', function(e) {
+                    var r = gc.getBoundingClientRect();
+                    var x = (e.clientX - r.left) / r.width - 0.5;
+                    var y = (e.clientY - r.top) / r.height - 0.5;
+                    gc.style.transform = 'translateY(-65%) perspective(800px) rotateY(' + (x*6) + 'deg) rotateX(' + (y*-4) + 'deg)';
+                });
+                gc.addEventListener('mouseleave', function() {
+                    gc.style.transform = 'translateY(-65%) perspective(800px) rotateY(0) rotateX(0)';
+                });
+            }
+
+            /* Scroll-based photo blur + overlay fade */
+            var pageBg = document.getElementById('page-bg');
+            var pageOverlay = document.getElementById('page-overlay');
+            var heroSection = document.querySelector('.editorial-hero');
+            if (pageBg && heroSection) {
+                window.addEventListener('scroll', function() {
+                    var heroBottom = heroSection.getBoundingClientRect().bottom;
+                    var scrollPast = Math.max(0, -heroBottom);
+                    var vh = window.innerHeight;
+                    var progress = Math.min(scrollPast / vh, 1);
+                    var blurAmount = progress * 10;
+                    pageBg.style.filter = 'blur(' + blurAmount + 'px)';
+                    if (pageOverlay) {
+                        var overlayAlpha = progress * 0.7;
+                        pageOverlay.style.background = 'rgba(0,0,0,' + overlayAlpha + ')';
+                    }
+                }, { passive: true });
+            }
+        })();
+    </script>
+</body>
+
+</html>
